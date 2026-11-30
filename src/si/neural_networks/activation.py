@@ -310,3 +310,25 @@ class SoftmaxActivation(ActivationLayer):
         f = self.activation_function(input)
         return f * (1 - f)
 
+    def backward_propagation(self, 
+                             output_error: np.ndarray) -> np.ndarray:
+
+        """
+        Performs the backward propagation of the layer. Each softmax output depends on all its inputs,
+        so the derivative is a Jacobian, not an element-wise product: dX = p * (E - sum(E * p)).
+
+        Parameters
+        ----------
+        output_error: np.ndarray
+            The output error of the layer (dE/dY)
+
+        Returns
+        -------
+        input_error: np.ndarray
+            The input error of the layer (dE/dX)
+        """
+
+        p   = self.output
+        dot = np.sum(output_error * p, axis = -1, keepdims = True)
+        return p * (output_error - dot)
+
