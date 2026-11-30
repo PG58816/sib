@@ -37,7 +37,6 @@ class TestSplit(TestCase):
         self.assertEqual(train.shape(), (120, 4))
         self.assertEqual(test.shape(), (30, 4))
 
-        # the class proportions are preserved
         _, train_counts = np.unique(train.y, return_counts = True)
         _, test_counts  = np.unique(test.y,  return_counts = True)
         np.testing.assert_array_equal(train_counts, [40, 40, 40])
@@ -65,7 +64,6 @@ class TestKFoldCrossValidation(TestCase):
         self.assertTrue(all(0 <= s <= 1 for s in scores))
         self.assertGreater(np.mean(scores), 0.9)
 
-        # the original model is not trained (a copy is used in each fold)
         self.assertFalse(model.is_fitted())
 
 
@@ -93,12 +91,10 @@ class TestGridSearch(TestCase):
         grid    = {'k': [1, 3], 'distance_name': ['a', 'b', 'c']}
         results = grid_search_cv(build_model, self.dataset, grid, cv = 2, seed = 1)
 
-        # 2 x 3 configurations, each built once per fold
         self.assertEqual(len(results['hyperparameters']), 6)
         self.assertEqual(len(calls), 6 * 2)
 
     def test_grid_search_same_folds(self):
-        # same seed -> same results
         grid = {'k': [1, 3]}
         r1 = grid_search_cv(KNNClassifier(), self.dataset, grid, cv = 3, seed = 7)
         r2 = grid_search_cv(KNNClassifier(), self.dataset, grid, cv = 3, seed = 7)
@@ -117,7 +113,6 @@ class TestRandomizedSearch(TestCase):
 
         self.assertTrue(np.all((samples >= 1e-4) & (samples <= 1e-1)))
 
-        # about one third of the samples in each order of magnitude
         for low in (1e-4, 1e-3, 1e-2):
             fraction = np.mean((samples >= low) & (samples < low * 10))
             self.assertGreater(fraction, 0.25)

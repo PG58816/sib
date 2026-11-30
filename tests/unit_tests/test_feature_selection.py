@@ -26,7 +26,6 @@ class TestVarianceThreshold(TestCase):
         np.testing.assert_allclose(selector.variance, np.var(self.dataset.X, axis = 0))
 
     def test_transform(self):
-        # variances: a = 0, b = 2.67, c = 0.0067
         new_dataset = VarianceThreshold(threshold = 0.1).fit_transform(self.dataset)
 
         self.assertEqual(new_dataset.shape(), (3, 1))
@@ -34,7 +33,6 @@ class TestVarianceThreshold(TestCase):
         np.testing.assert_array_equal(new_dataset.y, self.dataset.y)
 
     def test_threshold_zero(self):
-        # removes only the constant feature
         new_dataset = VarianceThreshold(threshold = 0.0).fit_transform(self.dataset)
         self.assertEqual(new_dataset.features, ['b', 'c'])
 

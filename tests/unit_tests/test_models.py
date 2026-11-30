@@ -36,11 +36,9 @@ class TestKNNClassifier(TestCase):
         predictions = knn.predict(self.test)
 
         self.assertEqual(predictions.shape, (self.test.shape()[0],))
-        # the classes are not truncated (strings of different lengths)
         self.assertTrue(set(predictions) <= set(self.dataset.get_classes()))
 
     def test_k_1_on_training_data(self):
-        # with k = 1, each training sample is its own nearest neighbour
         knn = KNNClassifier(k = 1).fit(self.train)
         self.assertEqual(knn.score(self.train), 1.0)
 
@@ -78,7 +76,6 @@ class TestKNNRegressor(TestCase):
         score = knn.score(self.test)
 
         self.assertGreater(score, 0)
-        # better than always predicting the mean of the training set
         baseline = np.sqrt(np.mean((self.test.y - self.train.y.mean()) ** 2))
         self.assertLess(score, baseline)
 
@@ -105,7 +102,6 @@ class TestRidgeRegression(TestCase):
         self.assertLess(costs[-1], costs[0])
 
     def test_patience(self):
-        # a learning rate that is too large makes the cost increase -> early stopping
         model = RidgeRegression(alpha = 10, max_iter = 1000, patience = 5).fit(self.dataset)
         self.assertLess(len(model.cost_history), 1000)
 
@@ -172,7 +168,6 @@ class TestLogisticRegression(TestCase):
         standard = LogisticRegression(alpha = 0.001, max_iter = 100).fit(self.train)
         momentum = LogisticRegressionMomentum(alpha = 0.001, max_iter = 100, momentum = 0.9).fit(self.train)
 
-        # momentum converges faster: lower training cost after the same number of iterations
         self.assertLess(momentum.cost_history[99], standard.cost_history[99])
         self.assertGreater(momentum.score(self.test), 0.9)
 
@@ -185,7 +180,6 @@ class TestLogisticRegression(TestCase):
         weak   = LogisticRegressionL1(l1_penalty = 10,  alpha = 0.001).fit(self.train)
         strong = LogisticRegressionL1(l1_penalty = 100, alpha = 0.001).fit(self.train)
 
-        # a stronger L1 penalty pushes more coefficients towards zero
         self.assertGreaterEqual(np.sum(np.abs(strong.theta) < 1e-2), np.sum(np.abs(weak.theta) < 1e-2))
         self.assertLess(np.sum(np.abs(strong.theta)), np.sum(np.abs(weak.theta)))
         self.assertGreater(strong.score(self.test), 0.9)

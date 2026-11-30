@@ -70,13 +70,11 @@ class TestDenseLayer(TestCase):
         out   = layer.forward_propagation(X, training = True)
         input_error = layer.backward_propagation(loss.derivative(Y, out))
 
-        # dE/dW and dE/dB against the numerical gradients
         num_w = numerical_gradient(lambda: loss.loss(Y, layer.forward_propagation(X, True)), layer.weights)
         num_b = numerical_gradient(lambda: loss.loss(Y, layer.forward_propagation(X, True)), layer.biases)
         np.testing.assert_allclose(layer.w_opt.grad, num_w, atol = 1e-8)
         np.testing.assert_allclose(layer.b_opt.grad, num_b, atol = 1e-8)
 
-        # dE/dX against the numerical gradient
         num_x = numerical_gradient(lambda: loss.loss(Y, layer.forward_propagation(X, True)), X)
         np.testing.assert_allclose(input_error, num_x, atol = 1e-8)
 
@@ -156,7 +154,6 @@ class TestActivations(TestCase):
         np.testing.assert_allclose(P.sum(axis = 1), [1.0, 1.0])
         np.testing.assert_allclose(P[1], [1 / 3, 1 / 3, 1 / 3])
 
-        # stable version: very large values do not overflow
         P_big = softmax.activation_function(np.array([[1000.0, 1001.0, 1002.0]]))
         self.assertFalse(np.isnan(P_big).any())
         np.testing.assert_allclose(P_big[0], P[0])
@@ -194,7 +191,6 @@ class TestLosses(TestCase):
         self.assertAlmostEqual(bce.loss(np.array([1.0, 0.0]), np.array([0.8, 0.2])), -2 * np.log(0.8))
         self.check_derivative(bce, self.y_true, self.y_pred)
 
-        # no log(0)
         self.assertTrue(np.isfinite(bce.loss(np.array([1.0]), np.array([0.0]))))
 
     def test_categorical_cross_entropy(self):
@@ -205,7 +201,6 @@ class TestLosses(TestCase):
         self.assertAlmostEqual(cce.loss(y_true, y_pred), -(np.log(0.7) + np.log(0.8) + np.log(0.4)))
         self.check_derivative(cce, y_true, y_pred)
 
-        # no log(0) or division by 0
         zero = np.array([[0.0, 1.0, 0.0]])
         self.assertTrue(np.isfinite(cce.loss(y_true[:1], zero)))
         self.assertTrue(np.all(np.isfinite(cce.derivative(y_true[:1], zero))))
@@ -229,7 +224,6 @@ class TestOptimizers(TestCase):
         np.testing.assert_allclose(sgd.retained_gradient, 0.9 * 0.1 * self.g + 0.1 * self.g)
 
     def test_sgd_quadratic(self):
-        # L(w) = (w - 3)^2, alpha = 0.1, w = 0 -> 0.6 -> 1.08 -> 1.464
         sgd = SGD(learning_rate = 0.1)
         w = np.array([0.0])
         for expected in [0.6, 1.08, 1.464]:
@@ -240,7 +234,6 @@ class TestOptimizers(TestCase):
         adam = Adam(learning_rate = 0.1)
         w = np.array([0.0])
 
-        # first step moves by ~learning_rate in the direction against the gradient
         w = adam.update(w, 2 * (w - 3))
         self.assertAlmostEqual(w[0], 0.1, places = 6)
         self.assertEqual(adam.t, 1)
@@ -300,7 +293,6 @@ class TestNeuralNetwork(TestCase):
         y = np.arange(10).reshape(10, 1).astype(float)
         batches = list(net._get_mini_batches(X, y))
 
-        # 10 samples, batch size 3 -> 3 + 3 + 3 + 1; every sample used once
         self.assertEqual([len(b[0]) for b in batches], [3, 3, 3, 1])
         self.assertEqual(sorted(np.concatenate([b[1] for b in batches]).ravel()), list(range(10)))
 

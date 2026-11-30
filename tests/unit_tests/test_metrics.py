@@ -26,21 +26,18 @@ class TestAccuracy(TestCase):
 class TestNNAccuracy(TestCase):
 
     def test_nn_accuracy_binary(self):
-        # column of probabilities -> 0/1 with a 0.5 threshold
         y_true = np.array([0, 1, 1, 0])
         y_pred = np.array([[0.1], [0.9], [0.4], [0.2]])
 
         self.assertAlmostEqual(nn_accuracy(y_true, y_pred), 0.75)
 
     def test_nn_accuracy_multiclass(self):
-        # one-hot labels and probabilities -> argmax
         y_true = np.array([[1, 0, 0], [0, 1, 0], [0, 0, 1]])
         y_pred = np.array([[0.7, 0.2, 0.1], [0.1, 0.8, 0.1], [0.5, 0.3, 0.2]])
 
         self.assertAlmostEqual(nn_accuracy(y_true, y_pred), 2 / 3)
 
     def test_nn_accuracy_labels(self):
-        # 1D labels are left unchanged (same as accuracy)
         y_true = np.array([0, 1, 1])
         y_pred = np.array([0, 1, 0])
 
@@ -54,7 +51,6 @@ class TestRegressionMetrics(TestCase):
         self.y_pred = np.array([1.0, 3.0, 3.0, 2.0])
 
     def test_mse(self):
-        # (0 + 1 + 0 + 4) / 4
         self.assertAlmostEqual(mse(self.y_true, self.y_pred), 1.25)
         self.assertAlmostEqual(mse(self.y_true, self.y_true), 0.0)
 

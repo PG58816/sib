@@ -31,11 +31,9 @@ class TestDistances(TestCase):
         np.testing.assert_allclose(distances, [0.0, 7.0, 6.0])
 
     def test_minkowski_distance(self):
-        # p = 1 is the Manhattan distance and p = 2 is the Euclidean distance
         np.testing.assert_allclose(minkowski_distance(self.x, self.y, p = 1), manhattan_distance(self.x, self.y))
         np.testing.assert_allclose(minkowski_distance(self.x, self.y, p = 2), euclidean_distance(self.x, self.y))
 
-        # p = 3: (3^3 + 4^3)^(1/3)
         np.testing.assert_allclose(minkowski_distance(self.x, self.y, p = 3)[1], (27 + 64) ** (1 / 3))
 
 
@@ -55,7 +53,6 @@ class TestFClassification(TestCase):
         self.assertEqual(F.shape, (2,))
         self.assertEqual(p.shape, (2,))
 
-        # feature 0 separates the classes, feature 1 does not
         self.assertGreater(F[0], F[1])
         self.assertLess(p[0], 0.05)
         self.assertGreater(p[1], 0.05)
