@@ -11,6 +11,10 @@ class LogisticRegressionMomentum(LogisticRegression):
     LogisticRegression with L2 regularization, trained with gradient descent with momentum.
     The update of each iteration accumulates the previous updates (velocity), which
     keeps the descent direction and speeds up convergence.
+    It uses the classical momentum, v = momentum * v + alpha * gradient (the slides give no
+    formula for this exercise). The SGD optimizer of the neural networks follows the aula12
+    formula instead, V = momentum * V + (1 - momentum) * gradient, so with momentum = 0.9 its
+    effective step is about 10 times smaller for the same learning rate.
     """
 
     def __init__(self, 

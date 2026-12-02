@@ -67,6 +67,11 @@ def randomized_search_cv(model,
         hyperparameters: list with every configuration tested
         scores: mean validation score of each configuration
         best_hyperparameters, best_score: the configuration with the highest mean score
+    
+    Raises
+    ------
+    ValueError
+        If cv is smaller than 2 or larger than the number of samples
     """
 
     rng   = np.random.default_rng(seed)
