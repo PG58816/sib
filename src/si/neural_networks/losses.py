@@ -1,9 +1,9 @@
-from abc import abstractmethod
+from abc import ABCMeta, abstractmethod
 
 import numpy as np
 
 
-class LossFunction:
+class LossFunction(metaclass = ABCMeta):
 
     """
     Base class for the loss functions of a neural network.

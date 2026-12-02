@@ -1,9 +1,9 @@
-from abc import abstractmethod
+from abc import ABCMeta, abstractmethod
 
 import numpy as np
 
 
-class Optimizer:
+class Optimizer(metaclass = ABCMeta):
 
     """
     Base class for the optimizers of a neural network.

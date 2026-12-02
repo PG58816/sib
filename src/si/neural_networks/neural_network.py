@@ -5,8 +5,8 @@ import numpy as np
 from si.data.dataset import Dataset
 from si.metrics.nn_accuracy import nn_accuracy
 from si.neural_networks.layers import Layer
-from si.neural_networks.losses import LossFunction, MeanSquaredError
-from si.neural_networks.optimizers import Optimizer, SGD
+from si.neural_networks.losses import MeanSquaredError
+from si.neural_networks.optimizers import SGD
 
 
 class NeuralNetwork:

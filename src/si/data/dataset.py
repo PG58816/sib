@@ -1,4 +1,4 @@
-from typing import Tuple, Sequence, Union
+from typing import Tuple, Sequence
 
 import numpy as np
 import pandas as pd

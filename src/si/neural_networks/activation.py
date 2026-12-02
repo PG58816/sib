@@ -294,7 +294,9 @@ class SoftmaxActivation(ActivationLayer):
                    input: np.ndarray) -> np.ndarray:
 
         """
-        Applies the derivative of the softmax function: f'(x) = f(x) * (1 - f(x)).
+        Applies the element-wise derivative of the softmax function: f'(x) = f(x) * (1 - f(x)).
+        This is only the diagonal of the Jacobian, so it is not used in training:
+        backward_propagation uses the full Jacobian.
 
         Parameters
         ----------

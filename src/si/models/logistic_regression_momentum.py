@@ -70,6 +70,7 @@ class LogisticRegressionMomentum(LogisticRegression):
         if self.scale:
             self.mean = np.nanmean(dataset.X, axis = 0)
             self.std  = np.nanstd(dataset.X, axis = 0)
+            self.std[self.std == 0] = 1
 
         X = self._scale_X(dataset.X)
         m, n = dataset.shape()
