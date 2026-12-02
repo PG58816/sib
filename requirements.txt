@@ -1,7 +1,6 @@
-numpy
+numpy>=1.20
 pandas
 scipy
-matplotlib
 torch
 torchvision
 jupyter

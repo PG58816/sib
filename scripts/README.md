@@ -1,4 +1,4 @@
-# Scripts and Examples
-This folder should contain all the scripts used to test the package.
-Examples of how to use the package should also be included in this folder.
-You can add jupyter notebooks or python scripts.
+# Scripts
+
+Notebooks with the exercises (`class_1.ipynb` ... `class_8.ipynb`) and example notebooks from the base repository.
+See the main [README](../README.md) for the map of exercises and notebooks.

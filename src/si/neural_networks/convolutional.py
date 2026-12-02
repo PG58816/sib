@@ -144,7 +144,6 @@ class Conv2D(Layer):
     def output_shape(self) -> tuple:
         """
         Shape of the output of one example: (out_height, out_width, n_filters).
-        Hint: use self._paddings() and output_size().
         """
         h, w, _ = self.input_shape()
         pad_h, pad_w = self._paddings()

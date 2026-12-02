@@ -30,12 +30,22 @@ def k_fold_cross_validation(model,
     -------
     scores: List[float]
         The score of the model on each fold
+
+    Raises
+    ------
+    ValueError
+        If cv is smaller than 2 or larger than the number of samples
+
     """
 
     if seed is not None:
         np.random.seed(seed)
 
     n_samples = dataset.shape()[0]
+
+    if cv < 2 or cv > n_samples:
+        raise ValueError(f'cv must be between 2 and the number of samples ({n_samples}), got {cv}')
+    
     indices   = np.random.permutation(n_samples)
     folds     = np.array_split(indices, cv)
 

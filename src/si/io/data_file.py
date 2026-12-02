@@ -9,6 +9,7 @@ def read_data_file(filename: str,
     
     """
     Reads a data file (no header) and returns a Dataset object.
+    Only numeric data is supported (np.genfromtxt).
 
     Parameters
     ----------
@@ -45,7 +46,8 @@ def write_data_file(filename: str,
     
     """
     Writes a Dataset object to a data file.
-
+    Only numeric data is supported (np.savetxt): X and y cannot contain strings.
+    
     Parameters
     ----------
     filename: str

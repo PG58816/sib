@@ -8,10 +8,11 @@ def nn_accuracy(y_true: np.ndarray,
 
     """
     Computes the accuracy for the outputs of a neural network.
-    The network outputs probabilities, so they are first converted to classes:
-    a column of probabilities (n_samples, 1) is converted to 0/1 with a 0.5 threshold,
-    and a matrix of probabilities or one-hot labels (n_samples, n_classes) is converted
-    to class indices with argmax. Then the usual accuracy is computed.
+    The network outputs probabilities, so they are first converted to classes: 
+    a column of probabilities (n_samples, 1) is converted to 0/1 with np.round (a probability of exactly 0.5 becomes 0), 
+    and a matrix of probabilities or one-hot labels (n_samples, n_classes) is converted to class indices with argmax.
+    A 1D array (n_samples,) is not converted, so y_pred must have shape (n_samples, 1) or (n_samples, n_classes). 
+    Then the usual accuracy is computed.
 
     Parameters
     ----------

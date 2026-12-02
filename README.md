@@ -18,7 +18,8 @@ src/si/                  the package
 ├── metrics/             accuracy, nn_accuracy, mse, rmse
 ├── model_selection/     splits, k-fold cross validation, grid and randomized search
 ├── models/              KNN, Ridge and Logistic regression (and variants)
-└── neural_networks/     layers, activations, losses, optimizers, NeuralNetwork, convolutional layers
+├── neural_networks/     layers, activations, losses, optimizers, NeuralNetwork, convolutional layers
+└── clustering/, decomposition/, encoding/, ensemble/   empty subpackages from the base repository
 scripts/                 notebooks with the exercises (class_1 ... class_8)
 tests/unit_tests/        unit tests
 datasets/                datasets used in the notebooks and tests
@@ -39,6 +40,12 @@ python -m ipykernel install --user --name uc-sib   # optional: registers the ker
 `torch` and `torchvision` are only needed to load MNIST in `class_8.ipynb` (Exercise 20); the package itself uses
 only NumPy, pandas and SciPy. The first run of `class_8.ipynb` downloads MNIST (~60 MB) to `~/mnist_data`, outside
 the repository.
+
+### Tested with
+
+Python 3.13.7 on macOS, with numpy 2.5.3, pandas 3.0.6, scipy 1.18.1, torch 2.15.0, torchvision 0.29.2 and
+pytest 9.2.0. The notebooks were run in VS Code with the `uc-sib` kernel. Other versions may give slightly
+different values in the last decimal places.
 
 ## Running the tests and the notebooks
 
@@ -100,9 +107,14 @@ Open the notebooks in `scripts/` with the `uc-sib` kernel and run them from top 
 
 **`nn_accuracy` instead of `accuracy` for the neural networks.** The slides use `metric=accuracy`, but a network
 outputs probabilities, not classes: comparing them directly with the labels gives an accuracy close to 0.
-`metrics/nn_accuracy.py` first converts the outputs to classes (a `(n, 1)` column is rounded with a 0.5 threshold;
-a `(n, k)` matrix of probabilities or one-hot labels goes through `argmax`) and then calls `accuracy`. It computes
-the same accuracy the exercises ask for (XOR, Exercises 16, 18 and 20). `accuracy.py` was left unchanged.
+`metrics/nn_accuracy.py` first converts the outputs to classes (a `(n, 1)` column is rounded with `np.round`; a
+`(n, k)` matrix of probabilities or one-hot labels goes through `argmax`) and then calls `accuracy`. It computes
+the same accuracy the exercises ask for (XOR, Exercises 16, 18 and 20). 
+`accuracy.py` was left unchanged: it compares `y_true == y_pred` directly, so both arrays must have the same
+shape (with `(n,)` against `(n, 1)`, NumPy broadcasting returns a meaningless value without an error).
+Two limitations: `np.round` rounds a probability of exactly 0.5 to class 0, while `LogisticRegression` predicts
+class 1 for `>= 0.5`; and a 1D vector of probabilities with shape `(n,)` is not converted, so `y_pred` must have
+shape `(n, 1)` or `(n, k)`, which is always the case for the output of `NeuralNetwork`.
 
 **`datasets/iris/iris_no_features.csv` without a header.** Following the slides, `read_csv(..., features=False)`
 means that the file has no header row (`header=None`). The original file had a `class` header line, so with
@@ -124,6 +136,12 @@ by every configuration, and the sampled hyperparameters are reproducible without
 Because the generators are different, the same seed gives different folds in `k_fold_cross_validation` and in the
 searches; each result is reproducible with its own seed.
 
+**Dropout backward as in the slides.** `Dropout.backward_propagation` multiplies the output error by the mask,
+as the slides of Exercise 12 specify. In training mode the forward pass returns `input * mask / (1 - p)`, so the
+exact derivative is `mask / (1 - p)`: the implemented backward omits the `1 / (1 - p)` factor and returns a
+gradient `(1 - p)` times smaller for the kept neurons. The implementation was kept as specified; no network in the
+portfolio uses Dropout during training, so no result is affected.
+
 ## Example notebooks from the base repository
 
 The following notebooks came with the professor's base repository and are kept as reference material. They are
@@ -131,6 +149,8 @@ not part of the exercises and were not executed; some of them use modules that a
 
 `dataset.ipynb`, `feature_selection.ipynb`, `model_knn.ipynb`, `k_fold_cross_validation.ipynb`,
 `cv_grid_search.ipynb`, `clustering.ipynb`, `model_dt.ipynb`, `voting_classifier.ipynb`, `cnn_exercise.ipynb`.
+
+`datasets/car_data/car_data.csv` also comes from the base repository and is not used in this portfolio.
 
 ## Credits
 

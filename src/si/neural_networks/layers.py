@@ -136,7 +136,9 @@ class DenseLayer(Layer):
         self.output  = None
         self.weights = None
         self.biases  = None
-
+        self.w_opt   = None
+        self.b_opt   = None
+    
     def initialize(self, 
                    optimizer = None) -> 'DenseLayer':
 
@@ -177,7 +179,7 @@ class DenseLayer(Layer):
             The number of parameters of the layer
         """
 
-        return np.prod(self.weights.shape) + np.prod(self.biases.shape)
+        return int(np.prod(self.weights.shape) + np.prod(self.biases.shape))
 
     def forward_propagation(self, 
                             input:    np.ndarray, 

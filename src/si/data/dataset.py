@@ -13,14 +13,15 @@ class Dataset:
                  label:     str = None) -> None:
 
         """
-        Dataset represents a tabular dataset for single output classification.
+        Dataset represents a dataset for classification or regression.
 
         Parameters
         ----------
         X: numpy.ndarray (n_samples, n_features)
-            The feature matrix
-        y: numpy.ndarray (n_samples, )
-            The label vector
+            The feature matrix (4D image arrays (n_samples, height, width, channels) are also
+            accepted, but the default feature names and summary() assume a 2D matrix)
+        y: numpy.ndarray (n_samples, ) or (n_samples, n_classes)
+            The label vector, or one-hot labels
         features: list of str (n_features)
             The feature names
         label: str (1)

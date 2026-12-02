@@ -7,7 +7,7 @@ setup(
     package_dir={'': 'src'},
     packages=find_packages('src'),
     zip_safe=False,
-    install_requires=['numpy', 'pandas', 'scipy'],
+    install_requires=['numpy>=1.20', 'pandas', 'scipy'],
     author='Joana Maia',
     author_email='pg58816@uminho.pt',
     description='Sistemas inteligentes',

@@ -66,6 +66,14 @@ class TestKFoldCrossValidation(TestCase):
 
         self.assertFalse(model.is_fitted())
 
+    def test_invalid_cv(self):
+        small = Dataset(np.arange(6.).reshape(-1, 1), np.array([0, 1, 0, 1, 0, 1]))
+
+        with self.assertRaises(ValueError):
+            k_fold_cross_validation(KNNClassifier(k = 1), small, cv = 7)
+        with self.assertRaises(ValueError):
+            k_fold_cross_validation(KNNClassifier(k = 1), small, cv = 1)
+
 
 class TestGridSearch(TestCase):
 
