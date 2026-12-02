@@ -92,7 +92,6 @@ class LogisticRegressionMomentum(LogisticRegression):
             gradient      = (1 / m) * (y_pred - dataset.y).dot(X)
             gradient_zero = (1 / m) * np.sum(y_pred - dataset.y)
 
-            # momentum: v = momentum * v + alpha * gradient
             velocity      = self.momentum * velocity + self.alpha * gradient
             velocity_zero = self.momentum * velocity_zero + self.alpha * gradient_zero
 

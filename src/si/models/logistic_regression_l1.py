@@ -84,7 +84,6 @@ class LogisticRegressionL1(LogisticRegression):
 
             gradient = (self.alpha / m) * (y_pred - dataset.y).dot(X)
 
-            # L1 regularization term (subgradient of |theta|)
             penalization_term = (self.alpha * self.l1_penalty / m) * np.sign(self.theta)
 
             self.theta      = self.theta - gradient - penalization_term
