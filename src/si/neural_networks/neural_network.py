@@ -44,7 +44,8 @@ class NeuralNetwork:
         loss: LossFunction class
             The loss function to use for training the neural network
         metric: Callable
-            The metric to use for training the neural network
+            The metric to use for training the neural network. If None, the metric is not
+            computed during fit, and score cannot be used
         **kwargs
             Additional keyword arguments passed to the optimizer
         """
@@ -253,7 +254,8 @@ class NeuralNetwork:
 
         """
         Evaluates the neural network on the given dataset with self.metric.
-
+        Requires a metric: with metric = None it raises a TypeError.
+        
         Parameters
         ----------
         dataset: Dataset

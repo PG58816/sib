@@ -27,7 +27,16 @@ def get_folds(n_samples: int,
     -------
     folds: List[np.ndarray]
         The indices of each fold
+    
+    Raises
+    ------
+    ValueError
+        If cv is smaller than 2 or larger than the number of samples
+    
     """
+
+    if cv < 2 or cv > n_samples:
+        raise ValueError(f'cv must be between 2 and the number of samples ({n_samples}), got {cv}')
 
     indices = rng.permutation(n_samples)
     return np.array_split(indices, cv)

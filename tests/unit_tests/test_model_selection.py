@@ -108,6 +108,14 @@ class TestGridSearch(TestCase):
         r2 = grid_search_cv(KNNClassifier(), self.dataset, grid, cv = 3, seed = 7)
         self.assertEqual(r1['scores'], r2['scores'])
 
+    def test_invalid_cv(self):
+        small = Dataset(np.arange(6.).reshape(-1, 1), np.array([0, 1, 0, 1, 0, 1]))
+
+        with self.assertRaises(ValueError):
+            grid_search_cv(KNNClassifier(), small, {'k': [1]}, cv = 7, seed = 0)
+        with self.assertRaises(ValueError):
+            grid_search_cv(KNNClassifier(), small, {'k': [1]}, cv = 1, seed = 0)
+
 
 class TestRandomizedSearch(TestCase):
 
@@ -145,3 +153,11 @@ class TestRandomizedSearch(TestCase):
         r2 = randomized_search_cv(build_model, self.dataset, distributions, cv = 3, n_iter = 4, seed = 3)
         self.assertEqual(r1['hyperparameters'], r2['hyperparameters'])
         self.assertEqual(r1['scores'], r2['scores'])
+
+    def test_invalid_cv(self):
+        small = Dataset(np.arange(6.).reshape(-1, 1), np.array([0, 1, 0, 1, 0, 1]))
+
+        with self.assertRaises(ValueError):
+            randomized_search_cv(KNNClassifier(), small, {'k': [1]}, cv = 7, n_iter = 2, seed = 0)
+        with self.assertRaises(ValueError):
+            randomized_search_cv(KNNClassifier(), small, {'k': [1]}, cv = 1, n_iter = 2, seed = 0)
