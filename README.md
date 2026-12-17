@@ -63,7 +63,7 @@ Open the notebooks in `scripts/` with the `uc-sib` kernel and run them from top 
 | `class_2.ipynb` | Practical class 2 | Class2_P |
 | `class_3.ipynb` | Practical class 3 | Class3_P |
 | `class_4.ipynb` | Practical class 4 | Class4_P |
-| `class_5.ipynb` | Practical class 5 (backward propagation, slides "class 11") | aula111 |
+| `class_5.ipynb` | Practical class 5 (backward propagation, slides "class 11") | aula11 |
 | `class_6.ipynb` | Practical class 6 (training, slides "class 12") | aula12 |
 | `class_7.ipynb` | Practical class 7 (hyperparameter optimization) | aula13 |
 | `class_8.ipynb` | Practical class 8 (convolutional networks) | ConvNets |
@@ -141,6 +141,34 @@ as the slides of Exercise 12 specify. In training mode the forward pass returns 
 exact derivative is `mask / (1 - p)`: the implemented backward omits the `1 / (1 - p)` factor and returns a
 gradient `(1 - p)` times smaller for the kept neurons. The implementation was kept as specified; no network in the
 portfolio uses Dropout during training, so no result is affected.
+
+**Default metric of `NeuralNetwork`.** The default `metric` is `nn_accuracy`, because all the networks in the
+portfolio are classifiers (XOR, Exercises 16, 18 and 20). For a regression network, pass `metric=mse` explicitly.
+
+**Mini-batches.** In each epoch the samples are shuffled and split into consecutive mini-batches of `batch_size`,
+so every sample is used once per epoch. When the number of samples is not a multiple of `batch_size`, the last
+mini-batch is smaller; when `batch_size` is larger than the number of samples, the epoch has a single mini-batch.
+
+**`RidgeRegression` in `models/linear_regression.py`.** Following the slides, the gradient-descent Ridge regression
+is implemented in `models/linear_regression.py` and imported with
+`from si.models.linear_regression import RidgeRegression`.
+
+**Early stopping.** Following the slides, the training stops when the cost does not improve for `patience`
+consecutive iterations; an iteration with an equal cost counts as no improvement
+(`cost_history[i] >= cost_history[i - 1]`).
+
+**Cross-entropy losses.** Following the slides, `BinaryCrossEntropy` and `CategoricalCrossEntropy` are sums over
+the samples. The loss printed per epoch therefore grows with the number of samples (about 27,700 in the first epoch
+of the CNN of Exercise 20, over 60,000 images), and the gradient of a mini-batch grows with its size, so
+`learning_rate` and `batch_size` interact when they are tuned together (Exercise 18).
+
+**`formulas.md`.** This file comes from the base repository and is kept as general reference material. The
+implementation follows the class slides and the decisions described in this section; the docstrings of each
+class give the formulas that are implemented.
+
+**ReLU derivative at 0.** The derivative of the ReLU is not defined at `x = 0`; the code uses the convention
+`f'(0) = 1` (`x >= 0`). With real-valued inputs an exact 0 practically never occurs, so this does not change any
+result.
 
 ## Example notebooks from the base repository
 

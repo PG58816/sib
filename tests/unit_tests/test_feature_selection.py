@@ -59,3 +59,13 @@ class TestSelectKBest(TestCase):
     def test_k_zero(self):
         new_dataset = SelectKBest(k = 0).fit_transform(self.dataset)
         self.assertEqual(new_dataset.shape(), (150, 0))
+
+    def test_ties(self):
+        F = np.array([1.2, 3.4, 2.1, 5.6, 4.3, 5.6, 7.8, 6.5, 5.6, 3.2])
+        p = np.zeros(10)
+        dataset = Dataset(np.random.rand(5, 10), np.array([0, 1, 0, 1, 0]))
+
+        selector = SelectKBest(score_func = lambda ds: (F, p), k = 4)
+        new_dataset = selector.fit_transform(dataset)
+
+        self.assertEqual(new_dataset.features, ['feat_3', 'feat_5', 'feat_6', 'feat_7'])

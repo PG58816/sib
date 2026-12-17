@@ -2,6 +2,7 @@ from typing import Callable
 
 import numpy as np
 
+from si.base.model import Model
 from si.data.dataset import Dataset
 from si.metrics.nn_accuracy import nn_accuracy
 from si.neural_networks.layers import Layer
@@ -9,7 +10,7 @@ from si.neural_networks.losses import MeanSquaredError
 from si.neural_networks.optimizers import SGD
 
 
-class NeuralNetwork:
+class NeuralNetwork(Model):
 
     """
     Neural network: connects the layers, the loss function and the optimizer,
@@ -50,6 +51,8 @@ class NeuralNetwork:
             Additional keyword arguments passed to the optimizer
         """
 
+        super().__init__()
+
         self.epochs     = epochs
         self.batch_size = batch_size
         self.optimizer  = optimizer(learning_rate = learning_rate, **kwargs)
@@ -59,6 +62,7 @@ class NeuralNetwork:
 
         self.layers  = []
         self.history = {}
+
 
     def add(self, 
             layer: Layer) -> 'NeuralNetwork':
@@ -175,8 +179,8 @@ class NeuralNetwork:
 
         return y.reshape(-1, 1) if y.ndim == 1 else y
 
-    def fit(self, 
-            dataset: Dataset) -> 'NeuralNetwork':
+    def _fit(self, 
+             dataset: Dataset) -> 'NeuralNetwork':
 
         """
         Trains the neural network on the given dataset.
@@ -230,8 +234,8 @@ class NeuralNetwork:
 
         return self
 
-    def predict(self, 
-                dataset: Dataset) -> np.ndarray:
+    def _predict(self, 
+                 dataset: Dataset) -> np.ndarray:
 
         """
         Makes predictions on new data (forward propagation with training = False).
@@ -248,18 +252,21 @@ class NeuralNetwork:
         """
 
         return self._forward_propagation(dataset.X, training = False)
-
-    def score(self, 
-              dataset: Dataset) -> float:
+    
+    def _score(self, 
+               dataset:     Dataset, 
+               predictions: np.ndarray) -> float:
 
         """
         Evaluates the neural network on the given dataset with self.metric.
-        Requires a metric: with metric = None it raises a TypeError.
-        
+        Requires a metric: with metric = None it raises a ValueError.
+
         Parameters
         ----------
         dataset: Dataset
             The dataset to evaluate the neural network on
+        predictions: np.ndarray
+            The output of the network for the dataset (computed by Model.score)
 
         Returns
         -------
@@ -267,5 +274,6 @@ class NeuralNetwork:
             The value of the metric
         """
 
-        predictions = self.predict(dataset)
+        if self.metric is None:
+            raise ValueError('No metric specified for the neural network.')
         return self.metric(self._as_column(dataset.y), predictions)

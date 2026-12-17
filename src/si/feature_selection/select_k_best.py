@@ -72,7 +72,7 @@ class SelectKBest(Transformer):
             The transformed dataset, with only the k selected features
         """
 
-        idxs = np.argsort(-self.F)[:self.k]
+        idxs = np.argsort(-self.F, kind = 'stable')[:self.k]
         idxs = np.sort(idxs)
 
         X = dataset.X[:, idxs]

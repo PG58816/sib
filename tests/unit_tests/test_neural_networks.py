@@ -280,6 +280,26 @@ class TestNeuralNetwork(TestCase):
         net = self.build_xor(optimizer = Adam, learning_rate = 0.05, epochs = 2000).fit(self.xor)
         self.assertEqual(net.score(self.xor), 1.0)
 
+    def test_is_fitted(self):
+        net = self.build_xor(epochs = 10)
+
+        self.assertFalse(net.is_fitted())
+        with self.assertRaises(ValueError):
+            net.predict(self.xor)
+        with self.assertRaises(ValueError):
+            net.score(self.xor)
+
+        net.fit(self.xor)
+        self.assertTrue(net.is_fitted())
+
+    def test_score_without_metric(self):
+        net = self.build_xor(epochs = 10)
+        net.metric = None
+        net.fit(self.xor)
+
+        with self.assertRaises(ValueError):
+            net.score(self.xor)
+
     def test_history(self):
         net = self.build_xor(epochs = 100).fit(self.xor)
 
